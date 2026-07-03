@@ -22,7 +22,7 @@ export default function ContactPage() {
                                 activeTab === 'general' ? 'text-white' : 'text-gray-500 hover:text-gray-300'
                             }`}
                         >
-                            General Enquiry
+                            Sub-Franchise Form
                             {activeTab === 'general' && (
                                 <div className="absolute bottom-0 left-0 w-full h-[1px] bg-white"></div>
                             )}
@@ -56,7 +56,7 @@ export default function ContactPage() {
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="block text-[10px] text-gray-500 tracking-[0.2em] uppercase mb-2">Enquiry Type</label>
+                                    <label className="block text-[10px] text-gray-500 tracking-[0.2em] uppercase mb-2">Intrested Brands</label>
                                     <input type="text" className="w-full bg-transparent border border-gray-800 text-white p-4 focus:outline-none focus:border-gray-500 transition-colors" placeholder="e.g. Press, Careers, General Support" />
                                 </div>
                                 <div>

@@ -9,6 +9,7 @@ import leader from './leader';
 import store from './store';
 import news from './news';
 import timeline from './timeline';
+import portfolioItem from './portfolioItem';
 
 export const schema = {
   types: [
@@ -19,6 +20,7 @@ export const schema = {
     leader,
     store,
     news,
-    timeline, // <-- Add it here
+    timeline,
+    portfolioItem// <-- Add it here
   ],
 };

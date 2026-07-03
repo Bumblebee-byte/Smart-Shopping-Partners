@@ -37,7 +37,7 @@ export default function Header() {
                     isScrolled ? 'bg-[#0b1120]/95 backdrop-blur-md py-4 border-b border-gray-800' : 'bg-transparent py-6'
                 }`}
             >
-                <div className="max-w-[1400px] mx-auto px-8 flex items-center justify-between">
+                <div className="max-w-[1400px] mx-auto px-20 flex items-center justify-between">
 
                     {/* --- LOGO --- */}
                     <Link href="/" className="flex flex-col group">
@@ -58,7 +58,7 @@ export default function Header() {
                                 <Link
                                     key={link.name}
                                     href={link.href}
-                                    className={`text-[10px] uppercase tracking-[0.2em] transition-colors hover:text-white ${
+                                    className={`text-[13px] uppercase tracking-[0.2em] transition-colors hover:text-white ${
                                         isActive ? 'text-white font-bold' : 'text-gray-400'
                                     }`}
                                 >
