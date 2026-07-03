@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-// Adjust this import path if your Header is located somewhere else
 import Header from "@/components/layout/Header";
+import Preloader from "@/components/layout/Preloader"; // Import the preloader
 
 export const metadata: Metadata = {
     title: "Smart Shopping - India's Premier Retail Growth Partner",
@@ -15,7 +15,11 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" suppressHydrationWarning>
-        <body className="antialiased flex flex-col min-h-screen" suppressHydrationWarning>
+        <body className="antialiased flex flex-col min-h-screen bg-[#0b1120]" suppressHydrationWarning>
+        {/* The preloader sits here, showing first, then fading out */}
+        <Preloader />
+
+        {/* Everything else remains the same */}
         <Header />
         <main className="flex-grow">
             {children}

@@ -8,8 +8,8 @@ import job from './job';
 import leader from './leader';
 import store from './store';
 import news from './news';
+import timeline from './timeline';
 
-// 2. Export the schema object with the 'types' array
 export const schema = {
   types: [
     brand,
@@ -19,5 +19,6 @@ export const schema = {
     leader,
     store,
     news,
+    timeline, // <-- Add it here
   ],
 };
