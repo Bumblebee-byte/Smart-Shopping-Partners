@@ -58,7 +58,7 @@ export default function Header() {
                                 <Link
                                     key={link.name}
                                     href={link.href}
-                                    className={`text-[13px] uppercase tracking-[0.2em] transition-colors hover:text-white ${
+                                    className={`text-[10px] uppercase tracking-[0.2em] transition-colors hover:text-white ${
                                         isActive ? 'text-white font-bold' : 'text-gray-400'
                                     }`}
                                 >
