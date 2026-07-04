@@ -9,11 +9,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="bg-[#0b1120] text-white">
-        {/* Header is fixed, so it sits outside the flow of main content */}
         <Header />
         
-        {/* Main content starts below the header */}
-        <main>{children}</main>
+        {/* Add pt-28 (or the height of your header) here to clear the fixed element */}
+        <main className="pt-28">
+            {children}
+        </main>
       </body>
     </html>
   );
