@@ -12,11 +12,12 @@ export default async function HomePage() {
     const slides = await client.fetch(heroQuery);
 
     // 2. Set up variables for our dynamic text paragraphs with safe fallbacks
-    const stores = stats?.stores || '350+';
+    const stores = stats?.stores || '105';
     const cities = stats?.cities || '42';
 
     return (
-        <main className="flex flex-col min-h-screen bg-[#0b1120]">
+        // 'pt-28' is added here to ensure the content starts below the fixed header
+        <main className="flex flex-col min-h-screen bg-[#0b1120] pt-28">
 
             {/* 3. HERO SECTION (Passing the Sanity data) */}
             <HeroSection stats={stats} slides={slides} />

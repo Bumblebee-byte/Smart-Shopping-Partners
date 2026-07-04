@@ -1,6 +1,10 @@
-import createImageUrlBuilder from '@sanity/image-url'
-import { dataset, projectId } from '../env'
+import { createImageUrlBuilder } from '@sanity/image-url';
+import { client } from './client';
 
-const imageBuilder = createImageUrlBuilder({ projectId, dataset })
+// Initialize the builder with your Sanity client
+const builder = createImageUrlBuilder(client);
 
-export const urlFor = (source: any) => imageBuilder.image(source)
+// Helper function to generate image URLs
+export const urlFor = (source: any) => {
+  return builder.image(source);
+};

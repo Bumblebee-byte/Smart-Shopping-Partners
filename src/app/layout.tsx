@@ -1,30 +1,20 @@
-import type { Metadata } from "next";
-import "./globals.css";
 import Header from "@/components/layout/Header";
-import Preloader from "@/components/layout/Preloader"; // Import the preloader
-
-export const metadata: Metadata = {
-    title: "Smart Shopping - India's Premier Retail Growth Partner",
-    description: "Premium retail careers, brand portfolio, and store locations.",
-};
+import "./globals.css";
 
 export default function RootLayout({
-                                       children,
-                                   }: Readonly<{
-    children: React.ReactNode;
-}>) {
-    return (
-        <html lang="en" suppressHydrationWarning>
-        <body className="antialiased flex flex-col min-h-screen bg-[#0b1120]" suppressHydrationWarning>
-        {/* The preloader sits here, showing first, then fading out */}
-        <Preloader />
-
-        {/* Everything else remains the same */}
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body className="bg-[#0b1120] text-white">
+        {/* Header is fixed, so it sits outside the flow of main content */}
         <Header />
-        <main className="flex-grow">
-            {children}
-        </main>
-        </body>
-        </html>
-    );
+        
+        {/* Main content starts below the header */}
+        <main>{children}</main>
+      </body>
+    </html>
+  );
 }
