@@ -1,45 +1,49 @@
-import StoreMap from "@/components/stores/StoreMap";
-import ExpansionRoadmap from "@/components/stores/ExpansionRoadmap";
+"use client"; // Required for state management
 
-export default function StoresPage() {
+import { useState } from 'react';
+import StoreMap from '@/components/stores/StoreMap';
+import StoreCard from '@/components/stores/StoreCard';
+
+// Define the store type for better TypeScript support
+interface Store {
+  _id: string;
+  name: string;
+  state: string;
+  address: string;
+  phone: string;
+  mapsUrl: string;
+}
+
+// Default the props to an empty array if allStores is undefined
+export default function StorePage({ allStores = [] }: { allStores?: Store[] }) {
+    const [selectedState, setSelectedState] = useState<string>('All');
+
+    // Robust filtering logic using nullish coalescing
+    const filteredStores = (allStores ?? []).filter(store => 
+        selectedState === 'All' || store.state === selectedState
+    );
+
     return (
-        <div className="w-full bg-[#111827] text-white min-h-screen">
-            <div className="max-w-7xl mx-auto px-8">
-
-                {/* Page Header */}
-                <section className="pt-24 flex flex-col md:flex-row justify-between md:items-end gap-12">
-                    <div>
-                        <p className="text-xs tracking-[0.2em] uppercase text-gray-400 mb-6 border-l pl-4 border-gray-500">
-                            Pan-India Presence
-                        </p>
-                        <h1 className="text-5xl md:text-7xl font-serif leading-tight">
-                            Store <br /> Network
-                        </h1>
-                    </div>
-
-                    {/* Top Stats Row */}
-                    <div className="flex gap-12">
-                        <div>
-                            <p className="text-3xl md:text-4xl font-serif mb-2">350+</p>
-                            <p className="text-[10px] text-gray-500 uppercase tracking-wider">Stores</p>
-                        </div>
-                        <div>
-                            <p className="text-3xl md:text-4xl font-serif mb-2">42</p>
-                            <p className="text-[10px] text-gray-500 uppercase tracking-wider">Cities</p>
-                        </div>
-                        <div>
-                            <p className="text-3xl md:text-4xl font-serif mb-2">7</p>
-                            <p className="text-[10px] text-gray-500 uppercase tracking-wider">Metros</p>
-                        </div>
-                    </div>
-                </section>
-
-                {/* Map and City Data Component */}
-                <StoreMap />
-
-                {/* Future Locations Grid Component */}
-                <ExpansionRoadmap />
-
+        <div className="max-w-7xl mx-auto p-8 grid grid-cols-1 md:grid-cols-2 gap-12">
+            {/* Map Section */}
+            <div className="sticky top-32 h-fit">
+                <StoreMap onRegionHover={setSelectedState} />
+            </div>
+            
+            {/* Store List Section */}
+            <div className="space-y-6">
+                <h2 className="text-2xl font-serif mb-6">
+                    {selectedState === 'All' ? 'All Locations' : `${selectedState} Stores`}
+                </h2>
+                
+                {/* Safe rendering check */}
+                {(filteredStores ?? []).length > 0 ? (
+                    filteredStores.map((store) => (
+                        <StoreCard key={store._id} store={store} />
+                    ))
+                ) : (
+                    <p className="text-gray-500 italic">No stores found in this region.</p>
+                )}
             </div>
         </div>
     );

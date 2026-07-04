@@ -1,67 +1,55 @@
-import { client } from '@/sanity/lib/client';
+"use client";
 
-// Define the shape of our Sanity data
-interface Store {
-    _id: string;
-    name: string;
-    city: string;
-    address?: string;
-    phone?: string;
-    hours?: string;
+import React from "react";
+import { ComposableMap, Geographies, Geography } from "react-simple-maps";
+
+// Ensure you have this JSON file in your /public folder
+const GEO_URL = "/india-states.json";
+
+interface StoreMapProps {
+  onRegionHover: (region: string) => void;
 }
 
-export default async function StoreList() {
-    // Fetch all stores and order them alphabetically by city
-    const query = `*[_type == "store"] | order(city asc)`;
-    const stores: Store[] = await client.fetch(query);
-
-    return (
-        <section className="w-full py-24 px-8 max-w-7xl mx-auto border-t border-gray-800">
-            <div className="flex flex-col md:flex-row justify-between items-end mb-16">
-                <div>
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-gray-500 mb-4 border-l pl-4 border-gray-600">Our Network</p>
-                    <h2 className="text-4xl md:text-5xl font-serif">Store Locations</h2>
-                </div>
-            </div>
-
-            {stores.length === 0 ? (
-                <p className="text-gray-400">Loading retail network data...</p>
-            ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {stores.map((store) => (
-                        <div key={store._id} className="border border-gray-800 p-8 hover:bg-[#161f30] transition-colors group">
-              <span className="text-[9px] text-gray-400 uppercase tracking-widest mb-4 block">
-                📍 {store.city}
-              </span>
-                            <h3 className="text-xl font-serif text-gray-200 mb-4 group-hover:text-white transition-colors">
-                                {store.name}
-                            </h3>
-
-                            <div className="space-y-3 text-xs text-gray-500">
-                                {store.address && (
-                                    <p className="leading-relaxed w-3/4">{store.address}</p>
-                                )}
-                                {store.hours && (
-                                    <p className="flex items-center gap-2">
-                                        <span className="w-4">⏱</span> {store.hours}
-                                    </p>
-                                )}
-                                {store.phone && (
-                                    <p className="flex items-center gap-2">
-                                        <span className="w-4">📞</span> {store.phone}
-                                    </p>
-                                )}
-                            </div>
-
-                            <div className="mt-8 pt-6 border-t border-gray-800">
-                                <button className="text-[10px] font-bold uppercase tracking-widest text-gray-400 group-hover:text-white transition-colors">
-                                    Get Directions &rarr;
-                                </button>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            )}
-        </section>
-    );
+export default function StoreMap({ onRegionHover }: StoreMapProps) {
+  return (
+    <div className="w-full border border-gray-800 bg-[#0b1120] rounded-sm overflow-hidden">
+      <ComposableMap 
+        projection="geoMercator" 
+        projectionConfig={{ scale: 1000, center: [80, 22] }}
+        width={400}
+        height={500}
+      >
+        <Geographies geography={GEO_URL}>
+          {({ geographies }) =>
+            geographies.map((geo) => (
+              <Geography
+                key={geo.rsmKey}
+                geography={geo}
+                onMouseEnter={() => onRegionHover(geo.properties.name)}
+                onMouseLeave={() => onRegionHover("All")}
+                style={{
+                  default: { 
+                    fill: "#1e293b", 
+                    stroke: "#0b1120", 
+                    strokeWidth: 0.5, 
+                    outline: "none" 
+                  },
+                  hover: { 
+                    fill: "#ffffff", 
+                    stroke: "#0b1120", 
+                    strokeWidth: 0.5, 
+                    outline: "none", 
+                    cursor: "pointer" 
+                  },
+                }}
+              />
+            ))
+          }
+        </Geographies>
+      </ComposableMap>
+      <div className="p-4 text-center border-t border-gray-800 text-[10px] text-gray-500 uppercase tracking-widest">
+        Click or hover on a region to view store availability
+      </div>
+    </div>
+  );
 }

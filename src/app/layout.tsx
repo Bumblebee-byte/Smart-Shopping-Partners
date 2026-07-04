@@ -8,10 +8,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-[#0b1120] text-white">
+      {/* Added suppressHydrationWarning to fix hydration errors from browser extensions */}
+      <body className="bg-[#0b1120] text-white" suppressHydrationWarning={true}>
         <Header />
         
-        {/* Add pt-28 (or the height of your header) here to clear the fixed element */}
+        {/* Padding applied globally here to prevent header overlap */}
         <main className="pt-28">
             {children}
         </main>
