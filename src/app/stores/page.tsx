@@ -1,50 +1,37 @@
-"use client"; // Required for state management
+import { client } from "@/sanity/lib/client";
+import StoreClientWrapper from "@/components/stores/StoreClientWrapper";
 
-import { useState } from 'react';
-import StoreMap from '@/components/stores/StoreMap';
-import StoreCard from '@/components/stores/StoreCard';
-
-// Define the store type for better TypeScript support
+// Define the interface to match your Sanity schema
 interface Store {
   _id: string;
   name: string;
   state: string;
+  city: string;
   address: string;
   phone: string;
   mapsUrl: string;
+  hours: string;
 }
 
-// Default the props to an empty array if allStores is undefined
-export default function StorePage({ allStores = [] }: { allStores?: Store[] }) {
-    const [selectedState, setSelectedState] = useState<string>('All');
+export default async function StorePage() {
+  // Query to fetch all stores
+  const query = `*[_type == "store"]{
+    _id, 
+    name, 
+    state, 
+    city, 
+    address, 
+    phone, 
+    mapsUrl, 
+    hours
+  }`;
 
-    // Robust filtering logic using nullish coalescing
-    const filteredStores = (allStores ?? []).filter(store => 
-        selectedState === 'All' || store.state === selectedState
-    );
+  // Fetch the data
+  const allStores: Store[] = await client.fetch(query);
 
-    return (
-        <div className="max-w-7xl mx-auto p-8 grid grid-cols-1 md:grid-cols-2 gap-12">
-            {/* Map Section */}
-            <div className="sticky top-32 h-fit">
-                <StoreMap onRegionHover={setSelectedState} />
-            </div>
-            
-            {/* Store List Section */}
-            <div className="space-y-6">
-                <h2 className="text-2xl font-serif mb-6">
-                    {selectedState === 'All' ? 'All Locations' : `${selectedState} Stores`}
-                </h2>
-                
-                {/* Safe rendering check */}
-                {(filteredStores ?? []).length > 0 ? (
-                    filteredStores.map((store) => (
-                        <StoreCard key={store._id} store={store} />
-                    ))
-                ) : (
-                    <p className="text-gray-500 italic">No stores found in this region.</p>
-                )}
-            </div>
-        </div>
-    );
+  return (
+    <main className="min-h-screen bg-slate-950 text-white">
+      <StoreClientWrapper allStores={allStores} />
+    </main>
+  );
 }

@@ -7,8 +7,17 @@ export default defineType({
     fields: [
         defineField({
             name: 'name',
-            title: 'Store Name / Mall (e.g., Elante Mall Phase 1)',
+            title: 'Store Name / Mall',
             type: 'string',
+            validation: (Rule) => Rule.required()
+        }),
+        defineField({
+            name: 'state',
+            title: 'State',
+            type: 'string',
+            options: {
+                list: ['Haryana', 'Himachal Pradesh', 'Punjab', 'Delhi']
+            },
             validation: (Rule) => Rule.required()
         }),
         defineField({
@@ -27,6 +36,11 @@ export default defineType({
             name: 'phone',
             title: 'Contact Number',
             type: 'string'
+        }),
+        defineField({
+            name: 'mapsUrl',
+            title: 'Google Maps Link',
+            type: 'url'
         }),
         defineField({
             name: 'hours',
